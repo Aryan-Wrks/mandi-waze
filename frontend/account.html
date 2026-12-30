@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Guest Demo — Mandi Waze</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="account">
+  <div id="mw-header-mount"></div>
+
+  <main class="mw-main">
+    <div class="container mw-stack" style="max-width:520px;">
+      <section class="card" style="text-align:center; display:flex; flex-direction:column; gap:14px;">
+        <div style="font-size:2rem;">🌾</div>
+        <h1 class="page-title" style="font-size:1.5rem;">Sign In or Try as Guest</h1>
+        <p class="muted" style="font-size:0.88rem;">Powered by <strong>Supabase Auth</strong> (wired on Day 08). Hackathon judges can use Guest Demo Mode anytime with zero sign-up.</p>
+        <a class="btn btn-primary" href="/calculator">👤 Continue as Guest (Demo Mode)</a>
+        <div class="status-row" style="justify-content:center;">
+          <span id="mw-supabase-status" class="badge badge-amber">Checking Supabase...</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="mw-footer-mount"></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/layout.js"></script>
+</body>
+</html>

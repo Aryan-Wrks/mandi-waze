@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandi Waze — Net Returns with Honest Uncertainty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="home">
+  <div id="mw-header-mount"></div>
+
+  <main class="mw-main">
+    <div class="container mw-stack">
+      <!-- Farm Hero -->
+      <section class="card-green">
+        <div class="grid-2" style="align-items:center; gap:24px;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <span class="badge badge-solid-amber" style="align-self:flex-start;">
+              🌱 Built for Farmers, FPOs &amp; Crop Markets
+            </span>
+            <h1 class="hero-title">
+              Highest mandi price does <span>not</span> always mean highest profit.
+            </h1>
+            <p style="opacity:0.92; font-size:0.98rem;">
+              Mandi Waze ranks 12 Maharashtra soybean mandis by estimated <strong>net return after transport, handling, and commission</strong> — with honest 80% forecast ranges, quote-age badges, and 3%+ shock alerts.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+              <a class="btn btn-primary" href="/calculator">Open Calculator →</a>
+              <a class="btn btn-outline-light" href="/insights">Why We're Unique</a>
+            </div>
+          </div>
+
+          <!-- Illustrative Mandi A vs Mandi B Proof Card (Slide 2) -->
+          <div class="grid-2" style="gap:12px;">
+            <div class="card" style="background:var(--mw-cream); color:var(--mw-ink); padding:16px;">
+              <div style="font-size:0.72rem; font-weight:700; color:var(--mw-muted); text-transform:uppercase; margin-bottom:8px;">Mandi A · Far</div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span>Headline</span><span class="mono">₹2,900</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--mw-terracotta);"><span>Transport (190 km)</span><span class="mono">−₹48</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--mw-terracotta);"><span>Handling + 1%</span><span class="mono">−₹39</span></div>
+              <hr style="border:0; border-top:1px solid var(--mw-border); margin:10px 0;" />
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-weight:800;">
+                <span style="font-size:0.84rem;">Net / q</span>
+                <span class="mono" style="font-size:1.25rem; color:var(--mw-amber-deep);">₹2,813</span>
+              </div>
+            </div>
+            <div class="card" style="background:#FFFFFF; color:var(--mw-ink); padding:16px; border:2px solid var(--mw-amber);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:0.72rem; font-weight:700; color:var(--mw-paddy); text-transform:uppercase;">Mandi B · Near</span>
+                <span class="badge badge-solid-green">WIN</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem;"><span>Headline</span><span class="mono">₹2,870</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--mw-sprout);"><span>Transport (20 km)</span><span class="mono">−₹5</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--mw-muted);"><span>Handling + 1%</span><span class="mono">−₹39</span></div>
+              <hr style="border:0; border-top:1px solid var(--mw-border); margin:10px 0;" />
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-weight:800;">
+                <span style="font-size:0.84rem;">Net / q</span>
+                <span class="mono" style="font-size:1.25rem; color:var(--mw-paddy);">₹2,826</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live System Health Strip (Day 02 verification) -->
+      <section class="card-sand status-row">
+        <div>
+          <strong>System Status:</strong>
+          <span class="muted">6-page farm UI shell ready · Historical dataset arrives on Day 03</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span id="mw-backend-status" class="badge badge-amber">Checking FastAPI...</span>
+          <span id="mw-supabase-status" class="badge badge-amber">Checking Supabase...</span>
+        </div>
+      </section>
+
+      <!-- 4 Uniqueness Pillars -->
+      <section style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;">
+          <h2 class="page-title" style="font-size:1.45rem;">Why Mandi Waze Is Unique</h2>
+          <a href="/insights" style="font-size:0.85rem; font-weight:700; color:var(--mw-paddy); text-decoration:none;">Explore proof &amp; benchmarks →</a>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div style="font-size:1.4rem; margin-bottom:8px;">🌾</div>
+            <h3 style="font-size:1rem; margin-bottom:6px;">Net Return First</h3>
+            <p class="muted" style="font-size:0.85rem;">A decision layer, not another price predictor. All transport and mandi costs stay editable.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:1.4rem; margin-bottom:8px;">📊</div>
+            <h3 style="font-size:1rem; margin-bottom:6px;">Honest Uncertainty</h3>
+            <p class="muted" style="font-size:0.85rem;">80% forecast ranges, chance-best %, and quote-age badges that widen ranges for older quotes.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:1.4rem; margin-bottom:8px;">⚡</div>
+            <h3 style="font-size:1rem; margin-bottom:6px;">Shockwave Radar</h3>
+            <p class="muted" style="font-size:0.85rem;">Flags unusual ≥3% price moves and highlights linked mandis within 150 km.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:1.4rem; margin-bottom:8px;">🗣️</div>
+            <h3 style="font-size:1rem; margin-bottom:6px;">Built for Access</h3>
+            <p class="muted" style="font-size:0.85rem;">Plain-language "Why this mandi" advice in Marathi, Hindi, and English.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Backtest Snapshot (Exact Presentation Numbers) -->
+      <section class="grid-4">
+        <div class="card" style="text-align:center;">
+          <div class="mono" style="font-size:1.6rem; font-weight:800; color:var(--mw-paddy);">+₹54/q</div>
+          <div class="muted" style="font-size:0.78rem;">Historical gain (not a promise)</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="mono" style="font-size:1.6rem; font-weight:800; color:var(--mw-sprout);">83%</div>
+          <div class="muted" style="font-size:0.78rem;">Outcomes inside 80% range</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="mono" style="font-size:1.6rem; font-weight:800; color:var(--mw-amber-deep);">48%</div>
+          <div class="muted" style="font-size:0.78rem;">Mandi-days with same-day quote</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="mono" style="font-size:1.6rem; font-weight:800; color:var(--mw-ink);">≈19,900</div>
+          <div class="muted" style="font-size:0.78rem;">Historical obs. (12 mandis)</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="mw-footer-mount"></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/layout.js"></script>
+</body>
+</html>
