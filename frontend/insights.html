@@ -15,15 +15,35 @@
 
   <main class="mw-main">
     <div class="container mw-stack">
-      <section>
-        <h1 class="page-title">What Makes Mandi Waze Unique &amp; Proof</h1>
-        <p class="page-lead">Transparent comparison against price-only dashboards, walk-forward model benchmarks (Jan 2015–Jun 2017), and research references from our presentation.</p>
+      <section style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px;">
+        <div>
+          <h1 class="page-title">What Makes Mandi Waze Unique &amp; Proof</h1>
+          <p class="page-lead">Transparent comparison against price-only dashboards, walk-forward model benchmarks (Jan 2015–Jun 2017), and our 12 Maharashtra soybean mandis.</p>
+        </div>
+        <span id="mw-data-status" class="badge badge-amber">Loading historical APIs...</span>
       </section>
 
-      <section class="card">
-        <span class="badge badge-green">Day 03 &amp; Day 09 Module</span>
-        <h2 style="font-size:1.2rem; margin:10px 0 6px;">Backtest Metrics &amp; Model Benchmark Chart</h2>
-        <p class="muted" style="font-size:0.88rem;">Will render live from <code>/api/models</code> and <code>/api/backtest</code>: Naive MAE 1.475%, Ridge 0.3% cut, Ridge+ 2.4% cut, ExtraTrees 3.0%, LightGBM 3.2%, and XGBoost 3.7% cut — plus honest caveats and slide 6 citations.</p>
+      <!-- Live Backtest Grid (/api/backtest) -->
+      <section id="mw-backtest-grid" class="grid-4"></section>
+
+      <!-- Model Error-Cut Chart (/api/models) -->
+      <section class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <h2 style="font-size:1.25rem; color:var(--mw-paddy);">Next-Day Forecast: % Error Cut vs "No Change"</h2>
+          <p class="muted" style="font-size:0.84rem; margin-top:4px;">Walk-forward evaluation, Jan 2015–Jun 2017 (n = 2,996 rows, naive MAE = 1.475%). Honest takeaway: ML adds modest gains — up to 3.7% lower error.</p>
+        </div>
+        <div id="mw-models-chart" style="display:flex; flex-direction:column; gap:10px;">
+          <p class="muted" style="font-size:0.85rem;">Loading model benchmarks…</p>
+        </div>
+      </section>
+
+      <!-- 12 Maharashtra Mandis Directory (/api/mandis) -->
+      <section style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <h2 style="font-size:1.25rem; color:var(--mw-paddy);">12 Maharashtra Soybean Mandis (Pilot Dataset)</h2>
+          <p class="muted" style="font-size:0.84rem; margin-top:4px;">6 core prototype mandis match slide 3's exact 28 Nov 2016 table; 6 Vidarbha cluster peers mirror the pilot map for offline demo coverage.</p>
+        </div>
+        <div id="mw-mandis-preview" class="grid-4"></div>
       </section>
     </div>
   </main>
@@ -31,5 +51,6 @@
   <div id="mw-footer-mount"></div>
   <script src="/js/config.js"></script>
   <script src="/js/layout.js"></script>
+  <script src="/js/insights.js"></script>
 </body>
 </html>

@@ -10,12 +10,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import FRONTEND_DIR, settings
+from .data_store import BACKTEST_SUMMARY, MODEL_BENCHMARKS, data_store
 from .supabase_client import supabase_bridge
 
 app = FastAPI(
@@ -25,7 +26,7 @@ app = FastAPI(
         "(Agmarknet 2008–Jun 2017, 12 Maharashtra soybean mandis). "
         "Not live market data."
     ),
-    version="0.2.0",
+    version="0.3.0",
 )
 
 app.add_middleware(
@@ -98,6 +99,75 @@ async def public_config() -> dict:
 @app.get("/api/supabase/ping", tags=["System"])
 async def supabase_ping() -> dict:
     return await supabase_bridge.ping()
+
+
+# --- Historical Dataset & Benchmark APIs (Day 03) ---
+
+
+@app.get("/api/mandis", tags=["Historical Data"])
+async def list_mandis(max_link_km: int = Query(default=150, ge=25, le=500)) -> dict:
+    """Return the 12 Maharashtra soybean mandis and nearby <= max_link_km pairs."""
+    return {
+        "is_live_data": False,
+        "data_source": data_store.metadata["data_source"],
+        "crop": data_store.metadata["crop"],
+        "state": data_store.metadata["state"],
+        "count": len(data_store.mandis),
+        "default_home_mandi": settings.default_home_mandi.lower(),
+        "mandis": data_store.list_mandis(),
+        "nearby_links": data_store.nearby_links(max_km=max_link_km),
+    }
+
+
+@app.get("/api/prices", tags=["Historical Data"])
+async def get_prices(
+    obs_date: str | None = Query(
+        default=None, alias="date", description="YYYY-MM-DD historical demo date"
+    ),
+    mandi_id: str | None = Query(
+        default=None, description="Optional mandi id filter, e.g. latur"
+    ),
+) -> dict:
+    """Return historical demo soybean prices (never live market quotes)."""
+    target_date = obs_date or (None if mandi_id else settings.default_date)
+    if target_date and target_date not in data_store.dates:
+        return {
+            "is_live_data": False,
+            "metadata": data_store.metadata,
+            "available_dates": data_store.dates,
+            "requested_date": target_date,
+            "count": 0,
+            "records": [],
+            "message": f"No historical demo quotes found for {target_date}.",
+        }
+    rows = data_store.get_prices(obs_date=target_date, mandi_id=mandi_id)
+    return {
+        "is_live_data": False,
+        "metadata": data_store.metadata,
+        "available_dates": data_store.dates,
+        "requested_date": target_date,
+        "mandi_id": mandi_id,
+        "count": len(rows),
+        "records": rows,
+    }
+
+
+@app.get("/api/models", tags=["Benchmarks"])
+async def get_models() -> dict:
+    """Return walk-forward next-day forecast benchmarks from the presentation."""
+    return {
+        "is_live_data": False,
+        **MODEL_BENCHMARKS,
+    }
+
+
+@app.get("/api/backtest", tags=["Benchmarks"])
+async def get_backtest() -> dict:
+    """Return historical net-return backtest metrics and honest caveats."""
+    return {
+        "is_live_data": False,
+        **BACKTEST_SUMMARY,
+    }
 
 
 # --- Multi-page HTML routes ---
