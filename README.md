@@ -130,7 +130,7 @@ See [`docs/DAY_WISE_PLAN.md`](docs/DAY_WISE_PLAN.md) for the complete day-by-day
 - [x] **Day 01:** Workspace audit, repo setup, architecture, docs & env template
 - [x] **Day 02:** FastAPI backend scaffold, Supabase schema & 6-page farm UI shell
 - [x] **Day 03:** 12 Maharashtra soybean mandis historical demo dataset & API endpoints
-- [ ] **Day 04:** Farmer profit calculator, vehicle presets & interactive 12-mandi pilot map
+- [x] **Day 04:** Farmer profit calculator, vehicle presets & interactive 12-mandi pilot map
 - [ ] **Day 05:** Net-return ranking engine & Mandi A vs B comparison
 - [ ] **Day 06:** Quote-age badges, 80% range bars, chance-best & *Sell Now or Wait* prototype
 - [ ] **Day 07:** 3% shockwave radar, EN / मराठी / हिंदी UI & voice assistant demo

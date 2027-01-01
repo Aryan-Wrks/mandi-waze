@@ -3,40 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculator &amp; Map — Mandi Waze</title>
+  <title>Calculator &amp; Pilot Map — Mandi Waze</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/theme.css" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/calculator.css" />
 </head>
 <body data-page="calculator">
   <div id="mw-header-mount"></div>
 
   <main class="mw-main">
     <div class="container mw-stack">
-      <section>
-        <h1 class="page-title">Net-Return Calculator &amp; 12-Mandi Pilot Map</h1>
-        <p class="page-lead">Enter your location, quantity, vehicle preset, and editable cost assumptions to rank mandis by take-home net return instead of headline price.</p>
+      <!-- Page Heading -->
+      <section style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px;">
+        <div>
+          <h1 class="page-title">Farmer Profit Calculator &amp; 12-Mandi Pilot Map</h1>
+          <p class="page-lead">Choose your home mandi, date, quantity, vehicle preset, and editable cost assumptions. Click any mandi on the map to inspect its historical quote and trip cost.</p>
+        </div>
+        <span id="calc-data-badge" class="badge badge-amber">Loading historical data…</span>
       </section>
 
-      <section class="grid-2">
-        <div class="card">
-          <span class="badge badge-amber">Day 04–05 Module</span>
-          <h2 style="font-size:1.2rem; margin:10px 0 6px;">Load &amp; Cost Inputs</h2>
-          <p class="muted" style="font-size:0.88rem;">Home mandi selector, date picker, quintal slider, editable transport/handling/commission/other fees, and Truck/Pickup/Tractor presets will mount here.</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-amber">Day 04–06 Module</span>
-          <h2 style="font-size:1.2rem; margin:10px 0 6px;">Pilot Map, Ranking &amp; 80% Range</h2>
-          <p class="muted" style="font-size:0.88rem;">Interactive 12-mandi Maharashtra soybean map, net vs headline ranking toggle, quote-age badges, 80% forecast intervals, and multilingual "Why this mandi" will mount here.</p>
-        </div>
-      </section>
+      <!-- Main 2-Column Workspace -->
+      <div class="calc-grid">
+        <!-- LEFT: Editable Farmer Load & Cost Inputs -->
+        <section class="card" style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="font-size:1.2rem; color:var(--mw-paddy);">Your Load &amp; Cost Inputs</h2>
+            <button id="btn-reset-costs" class="btn btn-outline" style="padding:5px 10px; font-size:0.74rem;" type="button">Reset defaults</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inp-home">Home Mandi</label>
+              <select id="inp-home"></select>
+            </div>
+            <div class="field">
+              <label for="inp-date">Historical Date</label>
+              <select id="inp-date"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inp-qty">
+              <span>Load Quantity (quintals)</span>
+              <strong id="lbl-qty" class="mono">100 q</strong>
+            </label>
+            <input id="inp-qty" type="range" min="10" max="250" step="5" value="100" />
+            <div class="range-scale"><span>10 q</span><span>100 q (1 truckload)</span><span>250 q</span></div>
+          </div>
+
+          <!-- Vehicle Presets (Future Scope Feature Connected Live) -->
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.8rem; font-weight:700;">Vehicle Presets</span>
+              <span class="badge badge-green">Editable Assumptions</span>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-preset="truck" data-transport="0.18" data-handling="8">
+                🚚 Big Truck
+                <span>₹0.18/q/km</span>
+              </button>
+              <button type="button" class="preset-btn active" data-preset="pickup" data-transport="0.25" data-handling="10">
+                🛻 Pickup
+                <span>₹0.25/q/km</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="tractor" data-transport="0.45" data-handling="12">
+                🚜 Tractor
+                <span>₹0.45/q/km</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inp-transport">
+              <span>Transport Rate (₹ / q / km)</span>
+              <strong id="lbl-transport" class="mono">₹0.25</strong>
+            </label>
+            <input id="inp-transport" class="range-amber" type="range" min="0.10" max="1.20" step="0.01" value="0.25" />
+            <div class="range-scale"><span>₹0.10</span><span>₹0.25 (default)</span><span>₹1.20</span></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inp-handling">Handling / Loading (₹/q)</label>
+              <input id="inp-handling" type="number" min="0" max="150" step="1" value="10" />
+            </div>
+            <div class="field">
+              <label for="inp-comm">Commission (%)</label>
+              <input id="inp-comm" type="number" min="0" max="10" step="0.25" value="1" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inp-other">Other Fees / Weighment (₹/q, optional)</label>
+            <input id="inp-other" type="number" min="0" max="100" step="1" value="0" />
+          </div>
+
+          <!-- Live Selected-Trip Cost Preview -->
+          <div id="live-cost-box" class="cost-summary-box">
+            <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--mw-muted);" id="cost-box-title">
+              Estimated Trip Costs → Latur
+            </div>
+            <div class="cost-line"><span>Distance from home</span><span id="cost-dist" class="mono">—</span></div>
+            <div class="cost-line"><span>Transport cost / q</span><span id="cost-transport" class="mono">—</span></div>
+            <div class="cost-line"><span>Handling + other / q</span><span id="cost-handling" class="mono">—</span></div>
+            <div class="cost-line"><span>Commission / q</span><span id="cost-comm" class="mono">—</span></div>
+            <div class="cost-line total"><span>Total cost / q</span><span id="cost-total-q" class="mono">—</span></div>
+            <div class="cost-line"><span>Total cost for load</span><strong id="cost-total-load" class="mono">—</strong></div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Interactive 12-Mandi SVG Pilot Map + Quick Selector -->
+        <section style="display:flex; flex-direction:column; gap:18px;">
+          <div class="pilot-map-card">
+            <div class="pilot-map-header">
+              <div>
+                <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.08em; color:#F6CA5B; text-transform:uppercase;">
+                  The Pilot Map · 12 Maharashtra Soyabean Mandis
+                </div>
+                <div style="font-size:0.8rem; opacity:0.85;">Approximate coordinates · click any dot to inspect route &amp; quote</div>
+              </div>
+              <span id="map-route-pill" class="badge badge-solid-amber">Parbhani → Latur</span>
+            </div>
+
+            <div class="pilot-svg-wrap">
+              <svg id="pilot-svg" class="pilot-svg" viewBox="0 0 330 210" role="img" aria-label="Interactive pilot map of 12 Maharashtra soybean mandis">
+                <g id="map-links"></g>
+                <line id="map-route-line" stroke="#F0B429" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" />
+                <g id="map-nodes"></g>
+              </svg>
+            </div>
+
+            <div class="map-legend">
+              <span class="legend-item"><span class="dot-swatch" style="background:#FFFFFF;"></span>Same-day quote (0 d)</span>
+              <span class="legend-item"><span class="dot-swatch" style="background:#FFFFFF; border:2.5px solid #F0B429;"></span>Stale quote (1–4 d old)</span>
+              <span class="legend-item"><span class="dot-swatch" style="background:#7EE28F;"></span>Home mandi</span>
+              <span class="legend-item"><span class="dot-swatch" style="background:#F0B429;"></span>Selected destination</span>
+              <span class="legend-item"><span class="line-swatch"></span>Selected route</span>
+            </div>
+
+            <!-- Selected Mandi Inspector -->
+            <div style="border-top:1px solid rgba(255,255,255,0.14); padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <strong id="insp-name" style="font-size:1.1rem;">Latur</strong>
+                  <span id="insp-sub" style="font-size:0.78rem; opacity:0.82; margin-left:6px;">Marathwada · लातूर / लातूर</span>
+                </div>
+                <span id="insp-age-badge" class="badge badge-green">today</span>
+              </div>
+              <div class="inspector-grid">
+                <div class="metric-chip"><div class="lbl">Headline Price</div><div id="insp-price" class="val">—</div></div>
+                <div class="metric-chip"><div class="lbl">Road Dist. (est.)</div><div id="insp-dist" class="val">—</div></div>
+                <div class="metric-chip"><div class="lbl">Est. Deductions</div><div id="insp-deduct" class="val">—</div></div>
+                <div class="metric-chip"><div class="lbl">Preview Net / q</div><div id="insp-net" class="val" style="color:#FBE094;">—</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tap-friendly Mandi Chips (great on phones!) -->
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:0.9rem; color:var(--mw-paddy);">Quick Select Destination Mandi</strong>
+              <span class="muted" style="font-size:0.76rem;">Historical demo quotes · Full ranked comparison lands on Day 05</span>
+            </div>
+            <div id="mandi-chip-list" class="mandi-chip-list"></div>
+          </div>
+
+          <!-- Preview Callout for Day 05 -->
+          <div class="card-amber status-row">
+            <span><strong>Next step (Day 05):</strong> Ranked net-return table for all 12 mandis, <em>Headline vs Net</em> flip toggle, and Mandi A vs B waterfall breakdown.</span>
+            <span class="badge badge-amber">Preview active above</span>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
   <div id="mw-footer-mount"></div>
   <script src="/js/config.js"></script>
   <script src="/js/layout.js"></script>
+  <script src="/js/calculator.js"></script>
 </body>
 </html>

@@ -1,0 +1,280 @@
+/* ============================================================
+   Mandi Waze — Calculator & 12-Mandi Pilot Map Styles (Day 04)
+   ============================================================ */
+
+.calc-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .calc-grid {
+    grid-template-columns: 420px 1fr;
+  }
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 480px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+.field label {
+  font-weight: 600;
+  color: var(--mw-ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.field input[type="number"],
+.field select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--mw-radius-sm);
+  border: 1px solid var(--mw-border);
+  background: var(--mw-cream);
+  color: var(--mw-ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input[type="number"]:focus,
+.field select:focus {
+  border-color: var(--mw-paddy);
+  box-shadow: 0 0 0 3px rgba(27, 94, 50, 0.14);
+}
+
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--mw-paddy);
+  cursor: pointer;
+}
+
+.field input[type="range"].range-amber {
+  accent-color: var(--mw-amber-deep);
+}
+
+.range-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--mw-muted);
+}
+
+/* Vehicle preset chips */
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--mw-border);
+  background: var(--mw-cream);
+  color: var(--mw-ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.preset-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--mw-muted);
+}
+
+.preset-btn:hover {
+  border-color: var(--mw-paddy);
+}
+
+.preset-btn.active {
+  background: var(--mw-leaf-soft);
+  border-color: var(--mw-paddy);
+  color: var(--mw-paddy);
+  box-shadow: 0 0 0 2px rgba(27, 94, 50, 0.12);
+}
+
+/* Live Cost Preview Box */
+.cost-summary-box {
+  background: var(--mw-sand);
+  border: 1px solid var(--mw-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.84rem;
+}
+
+.cost-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cost-line.total {
+  border-top: 1px dashed var(--mw-border);
+  margin-top: 4px;
+  padding-top: 8px;
+  font-weight: 800;
+  color: var(--mw-paddy);
+  font-size: 0.94rem;
+}
+
+/* Interactive 12-Mandi Pilot Map */
+.pilot-map-card {
+  background: linear-gradient(160deg, #17522C 0%, #123F22 100%);
+  color: var(--mw-cream);
+  border-radius: var(--mw-radius-lg);
+  padding: 20px;
+  box-shadow: var(--mw-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pilot-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pilot-svg-wrap {
+  background: rgba(8, 30, 16, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.pilot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-node {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.map-node:hover .node-core {
+  filter: brightness(1.12);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 0.76rem;
+  opacity: 0.92;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.line-swatch {
+  width: 18px;
+  border-top: 2.5px dashed var(--mw-amber);
+  display: inline-block;
+}
+
+/* Selected Mandi Inspector Card */
+.inspector-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 600px) {
+  .inspector-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.metric-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.metric-chip .lbl {
+  font-size: 0.7rem;
+  opacity: 0.78;
+}
+
+.metric-chip .val {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* Quick Mandi Selector Pills */
+.mandi-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mandi-chip {
+  border: 1px solid var(--mw-border);
+  background: var(--mw-surface);
+  color: var(--mw-ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.12s ease;
+}
+
+.mandi-chip:hover { border-color: var(--mw-paddy); }
+.mandi-chip.active {
+  background: var(--mw-paddy);
+  border-color: var(--mw-paddy);
+  color: var(--mw-cream);
+}
+.mandi-chip.is-home {
+  border-color: var(--mw-amber-deep);
+}
