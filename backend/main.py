@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import FRONTEND_DIR, settings
 from .data_store import BACKTEST_SUMMARY, MODEL_BENCHMARKS, data_store
+from .ranking import compute_ranking
 from .supabase_client import supabase_bridge
 
 app = FastAPI(
@@ -26,7 +27,7 @@ app = FastAPI(
         "(Agmarknet 2008–Jun 2017, 12 Maharashtra soybean mandis). "
         "Not live market data."
     ),
-    version="0.3.0",
+    version="0.5.0",
 )
 
 app.add_middleware(
@@ -168,6 +169,39 @@ async def get_backtest() -> dict:
         "is_live_data": False,
         **BACKTEST_SUMMARY,
     }
+
+
+# --- Net-Return Ranking & Forecast APIs (Day 05) ---
+
+
+@app.get("/api/rank", tags=["Ranking & Forecast"])
+@app.get("/api/forecast", tags=["Ranking & Forecast"])
+async def rank_mandis(
+    home_mandi: str = Query(default="parbhani", description="Origin mandi id"),
+    obs_date: str = Query(default="2016-11-28", alias="date", description="YYYY-MM-DD"),
+    quantity_q: float = Query(default=100.0, ge=0, le=5000),
+    transport_per_q_km: float = Query(default=0.25, ge=0, le=5.0),
+    handling_per_q: float = Query(default=10.0, ge=0, le=500.0),
+    commission_pct: float = Query(default=1.0, ge=0, le=15.0),
+    other_per_q: float = Query(default=0.0, ge=0, le=500.0),
+    sort_by: str = Query(default="net", pattern="^(net|headline|distance)$"),
+    model: str = Query(default="ridge_plus", pattern="^(latest|ridge_plus|xgboost)$"),
+) -> dict:
+    """Rank 12 Maharashtra mandis by net return after editable deductions."""
+    try:
+        return compute_ranking(
+            home_mandi_id=home_mandi,
+            obs_date=obs_date,
+            quantity_q=quantity_q,
+            transport_per_q_km=transport_per_q_km,
+            handling_per_q=handling_per_q,
+            commission_pct=commission_pct,
+            other_per_q=other_per_q,
+            sort_by=sort_by,
+            model=model,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 # --- Multi-page HTML routes ---

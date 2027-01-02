@@ -166,17 +166,101 @@
           <div class="card" style="display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
               <strong style="font-size:0.9rem; color:var(--mw-paddy);">Quick Select Destination Mandi</strong>
-              <span class="muted" style="font-size:0.76rem;">Historical demo quotes · Full ranked comparison lands on Day 05</span>
+              <span class="muted" style="font-size:0.76rem;">Tap a mandi to inspect below</span>
             </div>
             <div id="mandi-chip-list" class="mandi-chip-list"></div>
           </div>
-
-          <!-- Preview Callout for Day 05 -->
-          <div class="card-amber status-row">
-            <span><strong>Next step (Day 05):</strong> Ranked net-return table for all 12 mandis, <em>Headline vs Net</em> flip toggle, and Mandi A vs B waterfall breakdown.</span>
-            <span class="badge badge-amber">Preview active above</span>
-          </div>
         </section>
+      </div>
+
+      <!-- ====================================================
+           Day 05 — Top KPIs, Flip Banner, Ranking & Waterfall
+           ==================================================== -->
+      <section class="kpi-strip" aria-label="Top net-return summary">
+        <div class="kpi-card kpi-winner">
+          <span class="kpi-label">Best Net-Return Mandi</span>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+            <span id="kpi-winner-name" class="kpi-value">—</span>
+            <span id="kpi-winner-badge" class="badge badge-solid-amber">#1 Net</span>
+          </div>
+          <span id="kpi-winner-net" class="kpi-sub mono">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Estimated Load Take-Home</span>
+          <span id="kpi-load-net" class="kpi-value mono">—</span>
+          <span id="kpi-load-sub" class="kpi-sub muted">After transport, handling &amp; commission</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Gain vs Home Mandi</span>
+          <span id="kpi-gain-q" class="kpi-value mono" style="color:var(--mw-sprout);">—</span>
+          <span id="kpi-gain-load" class="kpi-sub muted">—</span>
+        </div>
+      </section>
+
+      <!-- Ranking Flip Callout (lights up when headline #1 != net #1) -->
+      <div id="flip-banner" class="flip-banner hidden" role="status">
+        <div>
+          <strong>⚡ Headline Price ≠ Highest Take-Home!</strong>
+          <span id="flip-banner-text"></span>
+        </div>
+        <span class="badge badge-solid-amber">Ranking Flipped</span>
+      </div>
+
+      <!-- Full Ranked Mandis Table (Desktop) + Cards (Mobile) -->
+      <section class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 style="font-size:1.25rem; color:var(--mw-paddy);">Where to Sell: All 12 Mandis Ranked</h2>
+            <p class="muted" style="font-size:0.82rem; margin-top:2px;">Switch between Net Return and Headline Price to see how transport &amp; fees flip the order. Powered by <code>/api/rank</code>.</p>
+          </div>
+          <div class="sort-group" role="group" aria-label="Sort mandis by">
+            <button type="button" class="sort-btn active" data-sort="net">Net Return</button>
+            <button type="button" class="sort-btn" data-sort="headline">Headline Price</button>
+            <button type="button" class="sort-btn" data-sort="distance">Distance</button>
+          </div>
+        </div>
+
+        <div class="rank-table-wrap">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Mandi</th>
+                <th class="num">Headline / q</th>
+                <th class="num">Dist.</th>
+                <th class="num">Costs / q</th>
+                <th class="num">Net Return / q</th>
+                <th class="num">Load Net</th>
+                <th class="num">Vs Home</th>
+              </tr>
+            </thead>
+            <tbody id="rank-tbody">
+              <tr><td colspan="8" class="muted" style="text-align:center; padding:20px;">Loading ranking…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="rank-cards" class="rank-cards"></div>
+      </section>
+
+      <!-- Mandi A vs Mandi B Gross-to-Net Waterfall Comparison -->
+      <section class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <h2 style="font-size:1.25rem; color:var(--mw-paddy);">Gross-to-Net Cost Breakdown</h2>
+          <p class="muted" style="font-size:0.82rem; margin-top:2px;">Comparing your <strong>selected destination</strong> against your <strong>home mandi</strong> (or #1 by headline price when it flips).</p>
+        </div>
+        <div id="waterfall-compare" class="waterfall-compare"></div>
+        <div class="wf-legend">
+          <span class="legend-item"><span class="dot-swatch" style="background:var(--mw-paddy);"></span>Take-home net return</span>
+          <span class="legend-item"><span class="dot-swatch" style="background:var(--mw-amber);"></span>Transport cost</span>
+          <span class="legend-item"><span class="dot-swatch" style="background:var(--mw-terracotta);"></span>Handling, commission &amp; other fees</span>
+        </div>
+      </section>
+
+      <!-- Teaser for Day 06 -->
+      <div class="card-sand status-row">
+        <span><strong>Next step (Day 06):</strong> 80% forecast range whisker bars, chance-best %, model selector (Latest / Ridge+ / XGBoost), plain-language <em>"Why this mandi"</em> panel, and experimental <em>Sell Now or Wait</em> signal.</span>
+        <span class="badge badge-green">Day 05 ranking live</span>
       </div>
     </div>
   </main>
